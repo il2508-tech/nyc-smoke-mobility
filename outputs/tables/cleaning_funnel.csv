@@ -1,0 +1,8 @@
+step,rows_left,rows_removed,share_removed
+Rows in the raw files,10564263,0,0.0
+Remove repeated ride IDs,10564263,0,0.0
+Remove unreadable start or end times,10564263,0,0.0
+Keep trips that start 2023-05-01 to 2023-07-31,10564097,166,1.571335359598677e-05
+Remove missing or unknown rider type,10564097,0,0.0
+"Remove trips under 1 minute (false starts, re-docks)",10564079,18,1.703857618841939e-06
+"Remove trips over 180 minutes (lost bikes, logging errors)",10537373,26706,0.0025279567538218236

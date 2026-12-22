@@ -1,0 +1,14 @@
+# Raw and intermediate data are large and can be re-downloaded: keep them off GitHub.
+data/
+data_synthetic/
+outputs_synthetic/
+*.duckdb
+*.duckdb.wal
+*.part
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store

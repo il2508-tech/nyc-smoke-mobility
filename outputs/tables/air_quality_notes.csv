@@ -1,0 +1,9 @@
+,value
+monitor_hours,27299
+sites,12
+missing_values,0
+negative_values_set_to_zero,1239
+implausible_values_removed,0
+hours_with_too_few_sites,0
+hours_filled_by_interpolation,0
+hours_still_missing,0

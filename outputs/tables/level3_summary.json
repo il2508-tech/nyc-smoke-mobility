@@ -1,0 +1,43 @@
+{
+  "neighborhoods": {
+    "peak_day": {
+      "areas": 89,
+      "slope_per_doubling_income": -0.02778307517028194,
+      "slope_ci": [
+        -0.05356883320145108,
+        -0.001997317139112794
+      ],
+      "income_p25": 56752.0,
+      "income_p75": 145934.0,
+      "change_at_p25": -0.23571268505277776,
+      "change_at_p75": -0.2641050925514934,
+      "slope_with_member_share_control": -0.018648378742495687,
+      "slope_with_control_ci": [
+        -0.04251746208169022,
+        0.005220704596698843
+      ]
+    },
+    "june_6_8": {
+      "areas": 90,
+      "slope_per_doubling_income": -0.0072228912113597886,
+      "slope_ci": [
+        -0.028581413638808322,
+        0.014135631216088745
+      ],
+      "income_p25": 57017.0,
+      "income_p75": 145916.5,
+      "change_at_p25": -0.18652829753340627,
+      "change_at_p75": -0.19445487733560107,
+      "slope_with_member_share_control": -0.0021740210279525426,
+      "slope_with_control_ci": [
+        -0.02224614099892195,
+        0.017898098943016867
+      ]
+    }
+  },
+  "complaints": {
+    "peak_day": "2023-07-12",
+    "peak": 90,
+    "normal_median": 36.0
+  }
+}
