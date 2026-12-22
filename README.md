@@ -8,32 +8,47 @@ To find out, I combined 10.5 million Citi Bike trips from May to July 2023 with 
 
 ## What I found
 
-**Riding fell by about a fifth.** Over June 6–8, Citi Bike trips were 21% below what normal air would predict (95% interval: 15% to 27%), about 74,500 fewer trips. On June 7, the worst day, trips were 32% below normal.
+### Riding fell by about a fifth
 
-**People didn't ease off gradually. They stopped once the air looked dangerous.** When the AQI was "Moderate," riding didn't change at all. Once it reached "Unhealthy" and above, it dropped sharply: in the 11 hours of "Very unhealthy" air, member trips fell 40% and casual trips 52%. Measured as a smooth slope (the change each time pollution doubles), no group showed a clear effect. Taken together, that suggests people responded to a visible signal, like an orange sky or a red number on a weather app, more than to the pollution level itself. Psychologists call this salience: risks we can see and name get a bigger reaction than risks we can't.
+Over June 6–8, Citi Bike trips were 21% below what normal air would predict (95% interval: 15% to 27%). That's about 74,500 fewer trips. June 7 was the worst day, at 32% below normal.
+
+### People reacted to a threshold, not a gradual change
+
+In "Moderate" air, riding didn't change at all. Once the AQI reached "Unhealthy" and above, it dropped sharply. In the 11 hours of "Very unhealthy" air, member trips fell 40% and casual trips 52%. When I modeled pollution as a smooth slope instead (the change each time PM2.5 doubles), no group showed a clear effect.
+
+My read is that people responded to a visible signal, like an orange sky or a red number on a weather app, more than to the pollution level itself. In psychology this is called salience: risks we can see get a bigger reaction than risks we can't.
 
 ![Change in trips by AQI category](outputs/figures/fig03_dose_response.png)
 
-**Effort mattered more than who the rider was.** Classic-bike trips fell 30%, but e-bike trips fell only 7%, a gap of 23 points (95% interval: 12 to 36). Pedaling hard in smoky air means breathing hard, and an e-bike takes most of that effort away. Part of the gap may also come from supply: e-bikes are capped at 20% of the fleet and often run out on normal days, so even with fewer riders, the e-bikes that were available still got used.
+### Classic bikes dropped much more than e-bikes
 
-**Most other groups reacted about the same.**
-- Casual riders cut back 26% and members 20%, but the 6-point gap could be noise (95% interval: 0 to 14 points).
-- Richer and poorer neighborhoods dropped about equally on June 7: 26% in areas at the 75th percentile of income ($146k) and 24% at the 25th percentile ($57k).
-- Commute hours fell slightly more than other hours (22% vs. 20%). Some commuters may have worked from home.
+Classic-bike trips fell 30%, while e-bike trips fell only 7% (gap: 23 points, 95% interval 12 to 36). Pedaling hard in smoke means breathing hard, and an e-bike takes most of that effort away. Supply probably plays a part too. E-bikes are capped at 20% of the fleet and often run out on normal days, so the ones available still got used even with fewer riders around.
 
-**The lost trips didn't come back.** In the clean-air week after the smoke, ridership returned to normal with no clear catch-up (+1%, 95% interval: −5% to +8%). With a single event, this check can only rule out a large rebound, but the skipped trips look lost rather than postponed.
+### Most other groups reacted about the same
 
-**Bikes were hit harder than the subway.** On June 7, bike trips fell 25% while subway entries fell only 5%, compared with the same weekday a week or two before and after. Underground trains keep riders out of the smoke.
+- Casual riders cut back 26% and members 20%, but that 6-point gap could be noise (95% interval: 0 to 14 points).
+- On June 7, richer and poorer neighborhoods dropped about equally: 26% at the 75th percentile of income ($146k) and 24% at the 25th ($57k).
+- Commute hours fell slightly more than other hours (22% vs. 20%), maybe because some commuters worked from home.
 
-**311 barely noticed.** Air-quality complaints to 311 peaked at 47 on a smoke day, against 36 on a normal day. The busiest day of the summer was July 12, nowhere near the smoke. People don't seem to report a problem the whole city can see.
+### The lost trips didn't come back
 
-## How I know it's not noise
+Ridership in the clean-air week after the smoke was back to normal, with no clear catch-up (+1%, 95% interval: −5% to +8%). One event can only rule out a big rebound, but the skipped trips look lost rather than postponed.
 
-- **Fake smoke weeks.** I ran the same method on six ordinary Tuesday–Thursday stretches with clean air. They came out between −12% and +7%. The real smoke week, at −21%, sits well outside that range.
-- **Different model choices.** Changing the seasonal trend, adding a school-day control, training only on the four weeks around the event, dropping June 8, or cleaning more strictly all gave drops between 20.5% and 22%.
-- **Weather matters.** Without weather controls, the drop shrinks to 16.5%. Smoke days were cooler (the smoke blocked the sun), and cooler days usually bring more riders, so ignoring weather understates the effect.
-- **Testing on data with known answers.** Before using real data, I generated fake trip data with effects planted in it and checked that the pipeline recovered them. The test script is in `tests/`.
-- **Sanity checks against official numbers.** The raw files hold 10,564,263 trips for May–July, which matches NYC DOT's published monthly counts.
+### Bikes were hit harder than the subway
+
+On June 7, bike trips fell 25% and subway entries only 5%, compared with the same weekday a week or two before and after. Taking the train keeps you out of the smoke.
+
+### 311 barely noticed
+
+Air-quality complaints to 311 peaked at 47 on a smoke day, against 36 on a normal day. The busiest day of the summer was July 12, nowhere near the smoke. It seems people don't report a problem the whole city can already see.
+
+## Checking the results
+
+I ran the same method on six ordinary Tuesday–Thursday stretches with clean air, as fake "smoke weeks." They came out between −12% and +7%, so the real −21% stands well outside normal week-to-week noise.
+
+I also tried different model choices: a stiffer or bendier seasonal trend, a school-day control, training only on the four weeks around the event, dropping June 8, and stricter cleaning. All of them gave drops between 20.5% and 22%. Leaving out weather shrinks the drop to 16.5%. Smoke days were cooler because the smoke blocked the sun, and cooler days usually bring more riders, so a model without weather understates the effect.
+
+Before touching the real data, I tested the pipeline on fake trip data with known effects built in, to make sure it recovered them (`tests/make_synthetic_data.py`). As a final sanity check, the raw files hold 10,564,263 trips for May–July, which matches NYC DOT's published monthly counts.
 
 ![Fake smoke weeks vs. the real one](outputs/figures/fig07_placebo_check.png)
 
@@ -50,18 +65,47 @@ To find out, I combined 10.5 million Citi Bike trips from May to July 2023 with 
 
 ## Method
 
-1. **Cleaning (SQL in DuckDB).** Every removal step is counted. Out of 10,564,263 raw trips, I dropped trips outside the study window, under 1 minute (false starts) or over 3 hours (lost bikes, logging errors), leaving 10,537,373.
-2. **Time zones.** EPA's "local time" ignores daylight saving, so joining on it puts every pollution reading an hour off. I converted from the GMT columns instead.
-3. **What normal looks like.** A Poisson regression trained only on clean-air days predicts trips for each hour from the hour of the week, a smooth seasonal trend, weather and holidays. The gap between actual and predicted trips on smoke days is the smoke's effect.
-4. **Uncertainty.** A bootstrap (re-running the model 300 times on resampled days) gives the 95% intervals.
-5. **Dose-response.** The same model, with AQI categories added, shows how trips change at each level of air quality.
-6. **Groups and neighborhoods.** Separate models for members, casual riders, e-bikes and classic bikes, plus a weighted regression of each ZIP code's drop on its median income.
+1. Cleaning is done in SQL (DuckDB), and every removal step is counted. Out of 10,564,263 raw trips, I dropped trips outside the study window, under 1 minute (false starts) or over 3 hours (lost bikes, logging errors), leaving 10,537,373.
+2. EPA's "local time" ignores daylight saving, so joining on it puts every pollution reading an hour off. I converted from the GMT columns instead.
+3. A Poisson regression trained only on clean-air days predicts trips for each hour from the hour of the week, a smooth seasonal trend, weather and holidays. The gap between actual and predicted trips on smoke days is the smoke's effect.
+4. The 95% intervals come from a bootstrap: re-running the model 300 times on resampled days.
+5. Adding AQI categories to the same model shows how trips change at each level of air quality.
+6. Separate models for members, casual riders, e-bikes and classic bikes, plus a weighted regression of each ZIP code's drop on its median income.
 
 ## Limitations
 
-- **One event.** There are millions of trips but only three smoke days, so single-day numbers and the rarest AQI levels (just 1 hour of "Hazardous" air) are uncertain.
-- **A bundled shock.** The smoke came with news coverage, official warnings, canceled events and a school closure on June 8. The estimate covers the whole episode, not pollution alone.
-- **Citi Bike riders aren't all New Yorkers.** Stations are concentrated in Manhattan and nearby Brooklyn and Queens, so the neighborhood comparison leaves out much of the city.
-- **Areas, not people.** The income result describes neighborhoods, not individual riders.
-- **Unexplained outliers.** One ordinary day, May 20, came in 41% below the model's prediction, more than any smoke day. Something the model doesn't know about (a storm it underestimated, a system outage) happened that day. July 4–5 were also flagged as polluted, from fireworks rather than wildfire smoke.
+- There's only one event. Millions of trips, but just three smoke days, so single-day numbers and the rarest AQI levels (one hour of "Hazardous" air) are uncertain.
+- The smoke came bundled with news coverage, official warnings, canceled events and a school closure on June 8. The estimate covers the whole episode, not pollution alone.
+- Citi Bike stations are concentrated in Manhattan and nearby Brooklyn and Queens, so the neighborhood comparison leaves out much of the city.
+- The income result describes neighborhoods, not individual riders.
+- One ordinary day, May 20, came in 41% below the model's prediction, more than any smoke day. Something the model doesn't know about happened that day, maybe a storm it underestimated or a system outage. July 4–5 were also flagged as polluted, from fireworks rather than wildfire smoke.
 
+## How I built this
+
+I used AI coding assistants to help write and debug the code and to review my analysis. The question and the behavioral angle came from my own coursework: I'd built a PM2.5 dashboard for a data science class and wanted to look at how people respond to bad air. I ran the pipeline, checked the results against official counts, and decided what the numbers do and don't support.
+
+## Run it yourself
+
+```
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python -m tests.test_core          # unit checks, a few seconds
+python run_all.py --synthetic      # fake data with planted effects, about 2 minutes
+python run_all.py                  # real data; downloads about 1 GB the first time
+```
+
+The Census income step needs a free API key from [api.census.gov](https://api.census.gov/data/key_signup.html). Set it with `export CENSUS_API_KEY=your_key` before running. Without a key, everything except the neighborhood comparison still runs.
+
+Results land in `outputs/`: figures, tables, Tableau-ready files and `results_summary.md` with every number.
+
+## Layout
+
+```
+run_all.py            runs every step in order
+sql/                  trip cleaning and summaries (DuckDB SQL)
+src/                  one script per step, plus models.py and plotting.py
+tests/                synthetic data with planted effects, unit checks
+outputs/              figures, tables, Tableau files, results summary
+```
